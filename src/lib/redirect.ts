@@ -1,5 +1,5 @@
 /** path ภายในที่อนุญาตให้ redirect ไปหลัง login (กัน open redirect) */
-export const ALLOWED_REDIRECT_PATHS = ["/dashboard"] as const;
+export const ALLOWED_REDIRECT_PATHS = ["/dashboard", "/courses", "/timetable", "/assignments"] as const;
 
 export const DEFAULT_REDIRECT_PATH = "/dashboard";
 
