@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, useTransition, type CSSProperties, type ReactNode } from "react";
 import { setAssignmentStatus } from "@/app/actions/assignments";
 import { ClassroomSyncButton } from "@/app/(app)/assignments/classroom-sync";
+import { CurrentClassCard } from "@/components/current-class-card";
 import { useNow } from "@/components/now-provider";
 import { buttonClass } from "@/components/ui/styles";
 import { useToast } from "@/components/ui/toast";
@@ -107,6 +108,8 @@ export function TodayView({
 
   return (
     <div className="space-y-6">
+      <CurrentClassCard slots={slots} courses={courses} />
+
       <header className="stagger-item rounded-card border border-line bg-surface p-4 shadow-card sm:p-6" style={{ "--i": 0 } as CSSProperties}>
         <p className="text-sm text-ink-3">{formatThaiFullDate(new Date(now))}</p>
         <h1 className="mt-1 break-words text-2xl font-bold text-ink">
