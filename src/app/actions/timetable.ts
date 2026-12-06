@@ -37,11 +37,9 @@ export async function saveSlot(_prev: ActionState, formData: FormData): Promise<
   }));
   const clash = findOverlappingSlot(fields, existing, id);
   if (clash) {
-    const { data: course } = await supabase
-      .from("courses")
-      .select("name")
-      .eq("id", clash.course_id)
-      .maybeSingle();
+    const { data: course } = clash.course_id
+      ? await supabase.from("courses").select("name").eq("id", clash.course_id).maybeSingle()
+      : { data: null };
     const who = course?.name ? `วิชา ${course.name} ` : "";
     return {
       ok: false,

@@ -1,17 +1,342 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens — "กระดานเขียว"
+ * สว่าง = กระดาษขาวอมเขียวจาง + หมึกเขียวกระดาน + ปากกาแดงครูสำหรับเตือน/เกินกำหนด + ปากกาเน้นข้อความสีเหลืองสำหรับ "วันนี้"
+ * มืด   = กระดานเขียวเข้ม + ชอล์ก (ไม่ใช่การกลับสีของธีมสว่าง: ตั้งค่าแต่ละสีแยกและตรวจ contrast ในเทสต์)
+ *
+ * ธีมกำหนดด้วย data-theme="light|dark" บน <html> (สคริปต์ใน layout ตั้งก่อนวาดหน้าจอ) และใช้กับ
+ * container ใดก็ได้ (หน้า /style-guide แสดงสองธีมคู่กัน) — ค่าทั้งหมดอยู่ในไฟล์นี้ที่เดียว
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --dark: 0; /* 0 = ธีมสว่าง, 1 = ธีมมืด (ใช้เลือกสีป้ายวิชา) */
+
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --sunken: #e9eeeb;
+  --sunken-2: #dde5e1;
+  --ink: #14211d;
+  --ink-2: #3a4843;
+  --ink-3: #5a6761;
+  --line: #d6deda;
+  --line-strong: #7f8f88;
+
+  --primary: #0b6b5c;
+  --primary-hover: #095447;
+  --on-primary: #ffffff;
+  --primary-soft: #dcefe9;
+  --primary-soft-ink: #064539;
+  --primary-line: #9ccfc2;
+  --focus: #0b6b5c;
+
+  --success: #1e7a3c;
+  --success-soft: #e3f3e8;
+  --success-line: #9bd0ac;
+  --success-ink: #14532d;
+
+  --warning: #a66f00;
+  --warning-soft: #fff1c2;
+  --warning-line: #e0b83a;
+  --warning-ink: #5c4400;
+
+  --danger: #c0301f;
+  --danger-hover: #a32718;
+  --on-danger: #ffffff;
+  --danger-soft: #fde8e6;
+  --danger-line: #f0a8a0;
+  --danger-ink: #8f1d14;
+
+  --info: #1f5fa8;
+  --info-soft: #e1eefb;
+  --info-line: #9cc3ec;
+  --info-ink: #14477a;
+
+  /* ปากกาเน้นข้อความ: ป้าย "วันนี้" */
+  --mark: #ffe66d;
+  --mark-line: #d9b800;
+  --mark-ink: #3b2f00;
+
+  --scrim: rgb(10 20 17 / 0.45);
+  --elev-1: 0 1px 2px rgb(20 33 29 / 0.06), 0 3px 10px rgb(20 33 29 / 0.05);
+  --elev-2: 0 2px 6px rgb(20 33 29 / 0.08), 0 10px 24px rgb(20 33 29 / 0.08);
+  --elev-3: 0 8px 20px rgb(20 33 29 / 0.14), 0 24px 48px rgb(20 33 29 / 0.14);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --dark: 1;
+
+  --bg: #0d1412;
+  --surface: #141d1a;
+  --sunken: #1a2521;
+  --sunken-2: #23312c;
+  --ink: #e7eeeb;
+  --ink-2: #b9c7c1;
+  --ink-3: #8c9d96;
+  --line: #27342f;
+  --line-strong: #5e716a;
+
+  --primary: #46c9ad;
+  --primary-hover: #63d8bf;
+  --on-primary: #04201a;
+  --primary-soft: #10302a;
+  --primary-soft-ink: #9be6d3;
+  --primary-line: #1f5f52;
+  --focus: #63d8bf;
+
+  --success: #4cc274;
+  --success-soft: #12301f;
+  --success-line: #2e6b45;
+  --success-ink: #9be8b2;
+
+  --warning: #f2b825;
+  --warning-soft: #3a2f0a;
+  --warning-line: #7a6218;
+  --warning-ink: #ffd966;
+
+  --danger: #ff7a66;
+  --danger-hover: #ff9585;
+  --on-danger: #2a0a06;
+  --danger-soft: #3b1613;
+  --danger-line: #8a3228;
+  --danger-ink: #ffb4a8;
+
+  --info: #6aaef0;
+  --info-soft: #10283f;
+  --info-line: #2b5a8a;
+  --info-ink: #a8d0f5;
+
+  --mark: #f2cf4a;
+  --mark-line: #f2cf4a;
+  --mark-ink: #241c00;
+
+  --scrim: rgb(0 0 0 / 0.62);
+  --elev-1: 0 0 0 1px rgb(255 255 255 / 0.03), 0 4px 14px rgb(0 0 0 / 0.35);
+  --elev-2: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 26px rgb(0 0 0 / 0.45);
+  --elev-3: 0 0 0 1px rgb(255 255 255 / 0.05), 0 24px 56px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-sunken-2: var(--sunken-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-ink: var(--primary-soft-ink);
+  --color-primary-line: var(--primary-line);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-danger-ink: var(--danger-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
+  --color-info-ink: var(--info-ink);
+  --color-mark: var(--mark);
+  --color-mark-line: var(--mark-line);
+  --color-mark-ink: var(--mark-ink);
+
+  --shadow-sm: var(--elev-1);
+  --shadow-card: var(--elev-1);
+  --shadow-md: var(--elev-2);
+  --shadow-xl: var(--elev-3);
+}
+
+@theme {
+  /* ขนาดตัวอักษร: ไทยมีสระ/วรรณยุกต์ซ้อนบนล่าง จึงไม่ใช้ขนาดเล็กกว่า 13px และเพิ่ม line-height */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.4;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.3;
+
+  /* รัศมีขอบ: ช่องกรอก/ปุ่ม < การ์ด < แผ่นล่าง < ป้ายแบบแคปซูล */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-sheet: 1.25rem;
+  --radius-pill: 999px;
+
+  /* ระยะห่าง */
+  --spacing-card: 1rem;
+  --spacing-page: 1rem;
+  --spacing-section: 1.5rem;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-feature-settings: "kern";
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(h1, h2, h3, h4) {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-soft-ink);
+}
+
+/* ------------------------------------------------------------------ สีประจำวิชา
+ * คอมโพเนนต์ที่ตั้ง style={courseStyle(color)} และมี class "course" จะได้ตัวแปร
+ *   --course-solid (เส้น/จุด ≥ 3:1 กับพื้น), --course-soft (พื้นป้าย), --course-ink (ตัวอักษรบนป้าย ≥ 4.5:1)
+ * ที่เลือกตามธีมของ container ที่ใกล้ที่สุด (--dark = 0|1) จึงใช้ได้ถูกต้องแม้ซ้อนธีมกัน
+ */
+.course {
+  --course-solid: color-mix(in srgb, var(--cd-solid) calc(var(--dark) * 100%), var(--cl-solid));
+  --course-soft: color-mix(in srgb, var(--cd-soft) calc(var(--dark) * 100%), var(--cl-soft));
+  --course-ink: color-mix(in srgb, var(--cd-ink) calc(var(--dark) * 100%), var(--cl-ink));
+}
+
+/* ------------------------------------------------------------------ ปุ่ม
+ * hover ใช้ชั้นซ้อน (opacity) และ active ใช้ transform เท่านั้น */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 120ms var(--ease-out-soft), opacity 120ms var(--ease-out-soft);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms var(--ease-out-soft);
+}
+.btn:hover:not(:disabled):not([aria-disabled="true"])::after {
+  opacity: 0.09;
+}
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.98);
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ การเคลื่อนไหว (transform/opacity เท่านั้น) */
+.page-enter {
+  animation: page-enter 200ms var(--ease-out-soft) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+dialog[open] {
+  animation: dialog-in 180ms var(--ease-out-soft) both;
+}
+dialog[open]::backdrop {
+  animation: fade-in 180ms ease-out both;
+}
+dialog.sheet[open] {
+  animation: sheet-in 220ms var(--ease-out-soft) both;
+}
+@media (min-width: 640px) {
+  dialog.sheet[open] {
+    animation: dialog-in 180ms var(--ease-out-soft) both;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0.6;
+    transform: translateY(40px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.toast-in {
+  animation: toast-in 200ms var(--ease-out-soft) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* สลับธีมแบบ cross-fade (View Transitions API) — ใช้เฉพาะเมื่อไม่ปิดอนิเมชันในระบบ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

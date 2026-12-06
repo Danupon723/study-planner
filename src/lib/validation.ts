@@ -54,6 +54,14 @@ export const courseSchema = z.object({
 });
 export type CourseInput = z.output<typeof courseSchema>;
 
+/** ชื่ออาจารย์ที่ผู้ใช้กรอกเอง: ตัดช่องว่าง ไม่เกิน 200 ตัวอักษร; ค่าว่าง/null = ล้างค่า */
+export const teacherManualSchema = z
+  .string({ error: "ข้อมูลไม่ถูกต้อง" })
+  .trim()
+  .max(200, "ชื่ออาจารย์ต้องไม่เกิน 200 ตัวอักษร")
+  .nullable()
+  .transform((v) => (v ? v : null));
+
 // ---------------------------------------------------------------- คาบเรียน
 
 export const slotSchema = z

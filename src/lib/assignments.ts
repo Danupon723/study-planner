@@ -1,4 +1,5 @@
 import { DUE_SOON_MS } from "@/lib/countdown";
+import { getZonedParts } from "@/lib/datetime";
 import type { Assignment } from "@/lib/types";
 
 type AssignmentLike = Pick<Assignment, "id" | "due_at" | "status" | "course_id" | "created_at">;
@@ -29,7 +30,23 @@ export function sortAssignments<T extends AssignmentLike>(list: readonly T[]): T
   });
 }
 
-export type StatusFilter = "all" | "todo" | "done" | "overdue";
+/** วันที่กำหนดส่งเทียบกับวันนี้ตามเขตเวลา Asia/Bangkok (ไม่นับงานที่ส่งแล้ว/ไม่มีกำหนด) */
+export function getDueDay(
+  a: Pick<Assignment, "due_at" | "status">,
+  nowMs: number,
+): "today" | "tomorrow" | null {
+  if (a.status === "done" || !a.due_at) return null;
+  const due = Date.parse(a.due_at);
+  if (Number.isNaN(due)) return null;
+  const toDay = (ms: number) => {
+    const p = getZonedParts(new Date(ms));
+    return Date.UTC(p.year, p.month - 1, p.day) / 86_400_000;
+  };
+  const diff = toDay(due) - toDay(nowMs);
+  return diff === 0 ? "today" : diff === 1 ? "tomorrow" : null;
+}
+
+export type StatusFilter = "all" | "todo" | "done" | "overdue" | "hidden";
 /** "all" = ทุกวิชา, "none" = งานที่ไม่มีวิชา, นอกนั้นเป็น course id */
 export type CourseFilter = "all" | "none" | (string & {});
 

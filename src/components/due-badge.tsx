@@ -14,17 +14,17 @@ export function DueBadge({ assignment }: { assignment: Pick<Assignment, "due_at"
   const state = getDueState(assignment, now);
 
   if (state === "done") {
-    return <span className="text-sm font-medium text-emerald-800">✓ ส่งแล้ว</span>;
+    return <span className="text-sm font-medium text-success-ink">✓ ส่งแล้ว</span>;
   }
   if (state === "none" || !assignment.due_at) {
-    return <span className="text-sm text-zinc-500">ไม่มีกำหนดส่ง</span>;
+    return <span className="text-sm text-ink-3">ไม่มีกำหนดส่ง</span>;
   }
 
   const countdown = formatDueCountdown(Date.parse(assignment.due_at), now);
 
   if (state === "overdue") {
     return (
-      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-red-300 bg-red-50 px-2 py-0.5 text-sm font-semibold text-red-800">
+      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-danger-line bg-danger-soft px-2 py-0.5 text-sm font-semibold text-danger-ink">
         <span aria-hidden="true">⚠</span>
         เกินกำหนด
         <span className="font-normal">· {countdown}</span>
@@ -33,12 +33,12 @@ export function DueBadge({ assignment }: { assignment: Pick<Assignment, "due_at"
   }
   if (state === "soon") {
     return (
-      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-amber-400 bg-amber-50 px-2 py-0.5 text-sm font-semibold text-amber-900">
+      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-warning-line bg-warning-soft px-2 py-0.5 text-sm font-semibold text-warning-ink">
         <span aria-hidden="true">⏰</span>
         ใกล้ครบกำหนด
         <span className="font-normal">· {countdown}</span>
       </span>
     );
   }
-  return <span className="text-sm text-zinc-700">{countdown}</span>;
+  return <span className="text-sm text-ink-2">{countdown}</span>;
 }

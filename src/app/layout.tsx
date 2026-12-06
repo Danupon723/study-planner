@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
-import { Noto_Sans_Thai } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans_Thai } from "next/font/google";
+import { ToastProvider } from "@/components/ui/toast";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const notoSansThai = Noto_Sans_Thai({
-  variable: "--font-noto-sans-thai",
+// IBM Plex Sans Thai: ตัวอักษรไทยแบบ "ไม่มีหัว" ที่อ่านสบายบนจอเล็ก น้ำหนักตัวเลข/ละตินสม่ำเสมอกับภาษาไทย
+const plexThai = IBM_Plex_Sans_Thai({
+  variable: "--font-plex-thai",
   subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -12,10 +17,24 @@ export const metadata: Metadata = {
   description: "จัดตารางเรียนและติดตามงาน/กำหนดส่ง",
 };
 
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f5f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1412" },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="th" className={`${notoSansThai.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+    // suppressHydrationWarning: สคริปต์ธีมตั้ง data-theme บน <html> ก่อน React hydrate
+    <html lang="th" className={`${plexThai.variable} h-full antialiased`} data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-full flex-col font-sans">
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

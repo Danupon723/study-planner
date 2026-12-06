@@ -45,17 +45,17 @@ export function ConfirmDelete({
     <>
       <button
         type="button"
-        className={`${smallButton} text-red-700`}
+        className={`${smallButton} text-danger-ink`}
         aria-label={triggerAriaLabel}
         onClick={() => setOpen(true)}
       >
         {triggerLabel}
       </button>
       <Dialog open={open} onClose={close} title={title}>
-        <div className="space-y-4 text-sm text-zinc-700">
+        <div className="space-y-4 text-sm text-ink-2">
           {children}
           {error && (
-            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-800">
+            <p role="alert" className="rounded-lg border border-danger-line bg-danger-soft px-3 py-2 text-danger-ink">
               {error}
             </p>
           )}

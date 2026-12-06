@@ -56,17 +56,17 @@ export function CourseForm({ course, onDone }: { course?: Course; onDone: () => 
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium text-zinc-800">สี</legend>
+        <legend className="text-sm font-medium text-ink">สี</legend>
         <div className="flex flex-wrap gap-2">
-          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 px-2.5 py-1.5 text-sm has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:focus-visible]:outline-2">
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-line-strong px-2.5 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2">
             <input type="radio" name="color" value="" defaultChecked={selectedColor === ""} className="sr-only" />
-            <span className="h-4 w-4 rounded-full border border-dashed border-zinc-400" aria-hidden="true" />
+            <span className="h-4 w-4 rounded-full border border-dashed border-line-strong" aria-hidden="true" />
             ไม่ระบุ
           </label>
           {COURSE_COLORS.map((color) => (
             <label
               key={color.value}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 px-2.5 py-1.5 text-sm has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:focus-visible]:outline-2"
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-line-strong px-2.5 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2"
             >
               <input
                 type="radio"
@@ -80,7 +80,7 @@ export function CourseForm({ course, onDone }: { course?: Course; onDone: () => 
             </label>
           ))}
         </div>
-        {errors.color && <p className="text-xs font-medium text-red-700">{errors.color}</p>}
+        {errors.color && <p className="text-xs font-medium text-danger-ink">{errors.color}</p>}
       </fieldset>
 
       <FormMessage state={state} />

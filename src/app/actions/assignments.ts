@@ -59,9 +59,30 @@ export async function setAssignmentStatus(id: string, status: string): Promise<A
   }
 
   const supabase = await createClient();
+  const { data: current, error: readError } = await supabase
+    .from("assignments")
+    .select("source, status")
+    .eq("id", parsedId.data)
+    .maybeSingle();
+  if (readError) {
+    console.error("[setAssignmentStatus] read", readError);
+    return { ok: false, message: GENERIC_ERROR };
+  }
+  if (!current) return { ok: false, message: "ไม่พบงานนี้ อาจถูกลบไปแล้ว" };
+
+  // งานจาก Classroom: ซิงก์เขียนทับ status ทุกครั้ง จึงเก็บที่ติ๊กเองใน is_done_local (ซิงก์ไม่แตะ)
+  // และถ้า Classroom บอกว่าส่งแล้ว ยกเลิกในแอปไม่ได้
+  const fromClassroom = current.source === "classroom";
+  if (fromClassroom && current.status === "done" && parsedStatus.data === "todo") {
+    return { ok: false, message: "งานนี้ส่งแล้วใน Classroom จึงยกเลิกในแอปไม่ได้" };
+  }
+  const changes = fromClassroom
+    ? { is_done_local: parsedStatus.data === "done" }
+    : { status: parsedStatus.data };
+
   const { data, error } = await supabase
     .from("assignments")
-    .update({ status: parsedStatus.data })
+    .update(changes)
     .eq("id", parsedId.data)
     .select("id");
   if (error) {
@@ -69,6 +90,57 @@ export async function setAssignmentStatus(id: string, status: string): Promise<A
     return { ok: false, message: GENERIC_ERROR };
   }
   if (!data?.length) return { ok: false, message: "ไม่พบงานนี้ อาจถูกลบไปแล้ว" };
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function setAssignmentHidden(id: string, hidden: boolean): Promise<ActionState> {
+  await requireUser();
+  const parsedId = idSchema.safeParse(id);
+  if (!parsedId.success || typeof hidden !== "boolean") return { ok: false, message: "ข้อมูลไม่ถูกต้อง" };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("assignments")
+    .update({ hidden })
+    .eq("id", parsedId.data)
+    .select("id");
+  if (error) {
+    console.error("[setAssignmentHidden]", error);
+    return { ok: false, message: GENERIC_ERROR };
+  }
+  if (!data?.length) return { ok: false, message: "ไม่พบงานนี้ อาจถูกลบไปแล้ว" };
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** ลบข้อมูลที่นำเข้าจาก Classroom ทั้งหมดของผู้ใช้นี้ (source ไม่ใช่ manual) — RLS จำกัดเฉพาะแถวของตัวเอง */
+export async function deleteClassroomData(): Promise<ActionState> {
+  const user = await requireUser();
+  const supabase = await createClient();
+
+  // ลบโพสต์ (ประกาศ/เอกสารประกอบ) ก่อน แล้วลบงาน แล้วค่อยลบวิชา (งาน manual ที่ผูกกับวิชาที่นำเข้าจะถูกตั้งเป็น "ไม่ระบุวิชา")
+  const posts = await supabase.from("course_posts").delete().eq("user_id", user.id).neq("source", "manual");
+  if (posts.error) {
+    console.error("[deleteClassroomData] posts", posts.error);
+    return { ok: false, message: GENERIC_ERROR };
+  }
+  const assignments = await supabase
+    .from("assignments")
+    .delete()
+    .eq("user_id", user.id)
+    .neq("source", "manual");
+  if (assignments.error) {
+    console.error("[deleteClassroomData] assignments", assignments.error);
+    return { ok: false, message: GENERIC_ERROR };
+  }
+  const courses = await supabase.from("courses").delete().eq("user_id", user.id).neq("source", "manual");
+  if (courses.error) {
+    console.error("[deleteClassroomData] courses", courses.error);
+    return { ok: false, message: GENERIC_ERROR };
+  }
 
   revalidatePath("/", "layout");
   return { ok: true };

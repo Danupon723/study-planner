@@ -7,7 +7,7 @@ import { ConfirmDelete } from "@/components/confirm-delete";
 import { Dialog } from "@/components/dialog";
 import { EmptyState, PageHeader, primaryButton, smallButton } from "@/components/form-bits";
 import { useNow } from "@/components/now-provider";
-import { safeCourseColor } from "@/lib/colors";
+import { courseStyle } from "@/lib/colors";
 import { DAY_NAMES_TH, getBangkokDayOfWeek } from "@/lib/datetime";
 import { getSlotPhase, sortSlotsByTime } from "@/lib/timetable";
 import type { Course, TimetableSlot } from "@/lib/types";
@@ -30,7 +30,7 @@ export function TimetableView({ courses, slots }: { courses: Course[]; slots: Ti
       <div className="space-y-6">
         <PageHeader title="ตารางเรียน" />
         <EmptyState title="ยังไม่มีวิชาให้จัดตาราง">
-          <Link href="/courses" className="font-medium text-indigo-700 underline">
+          <Link href="/courses" className="font-medium text-primary underline">
             เพิ่มวิชาก่อน
           </Link>{" "}
           แล้วกลับมาเพิ่มคาบเรียน
@@ -67,43 +67,43 @@ export function TimetableView({ courses, slots }: { courses: Course[]; slots: Ti
               aria-current={isToday ? "date" : undefined}
               className={`flex flex-col gap-2 rounded-2xl border p-3 ${
                 isToday
-                  ? "border-2 border-indigo-600 bg-indigo-50 shadow-md"
-                  : "border-zinc-200 bg-white"
+                  ? "border-2 border-primary bg-primary-soft shadow-md"
+                  : "border-line bg-surface"
               }`}
             >
               <header className="flex items-center justify-between gap-2">
-                <h2 className={`font-bold ${isToday ? "text-indigo-900" : "text-zinc-900"}`}>{dayName}</h2>
+                <h2 className={`font-bold ${isToday ? "text-primary-soft-ink" : "text-ink"}`}>{dayName}</h2>
                 {isToday && (
-                  <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white">
+                  <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-on-primary">
                     วันนี้
                   </span>
                 )}
               </header>
 
               {daySlots.length === 0 ? (
-                <p className="py-2 text-sm text-zinc-500">ไม่มีคาบเรียน</p>
+                <p className="py-2 text-sm text-ink-3">ไม่มีคาบเรียน</p>
               ) : (
                 <ul className="space-y-2">
                   {daySlots.map((slot) => {
-                    const course = courseById.get(slot.course_id);
-                    const name = course?.name ?? "ไม่ทราบวิชา";
+                    const course = slot.course_id ? courseById.get(slot.course_id) : undefined;
+                    const name = course?.name ?? (slot.course_id ? "ไม่ทราบวิชา" : "ไม่ระบุวิชา");
                     const room = slot.room ?? course?.room;
                     const phase = isToday ? getSlotPhase(slot, now) : "upcoming";
                     return (
                       <li
                         key={slot.id}
-                        className={`rounded-xl border border-zinc-200 bg-white p-2.5 text-sm ${
+                        className={`course rounded-xl border border-line border-l-[color:var(--course-solid)] bg-surface p-2.5 text-sm ${
                           phase === "finished" ? "opacity-60" : ""
                         }`}
-                        style={{ borderLeftWidth: 5, borderLeftColor: safeCourseColor(course?.color) }}
+                        style={{ borderLeftWidth: 5, ...courseStyle(course?.color) }}
                       >
-                        <p className="font-semibold text-zinc-900">
+                        <p className="font-semibold text-ink">
                           {slot.start_time}–{slot.end_time}
                         </p>
-                        <p className="text-zinc-800">{name}</p>
-                        {room && <p className="text-xs text-zinc-500">ห้อง {room}</p>}
+                        <p className="text-ink">{name}</p>
+                        {room && <p className="text-xs text-ink-3">ห้อง {room}</p>}
                         {PHASE_LABEL[phase] && (
-                          <p className="mt-1 text-xs font-semibold text-indigo-700">{PHASE_LABEL[phase]}</p>
+                          <p className="mt-1 text-xs font-semibold text-primary">{PHASE_LABEL[phase]}</p>
                         )}
                         <div className="mt-2 flex gap-1.5">
                           <button
@@ -133,7 +133,7 @@ export function TimetableView({ courses, slots }: { courses: Course[]; slots: Ti
 
               <button
                 type="button"
-                className="mt-auto rounded-lg border border-dashed border-zinc-300 px-2 py-1.5 text-xs font-medium text-zinc-600 hover:bg-white"
+                className="mt-auto rounded-lg border border-dashed border-line-strong px-2 py-1.5 text-xs font-medium text-ink-2 hover:bg-surface"
                 aria-label={`เพิ่มคาบเรียนวัน${dayName}`}
                 onClick={() => setEditing({ day: dow })}
               >

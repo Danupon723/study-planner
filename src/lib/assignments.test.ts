@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   filterAssignments,
+  getDueDay,
   getDueState,
   getUpcomingAssignments,
   sortAssignments,
@@ -98,5 +99,16 @@ describe("getUpcomingAssignments", () => {
       ...[6, 1, 5, 2, 4, 3, 7].map((d) => make(`d${d}`, { due_at: iso(d * DAY_MS) })),
     ];
     expect(getUpcomingAssignments(list).map((a) => a.id)).toEqual(["d1", "d2", "d3", "d4", "d5"]);
+  });
+});
+
+describe("getDueDay", () => {
+  it("วันนี้/พรุ่งนี้ตามเขตเวลา Asia/Bangkok", () => {
+    // NOW = 12:00 น. ของ 2 ธ.ค. เวลาไทย
+    expect(getDueDay(make("a", { due_at: "2026-12-02T16:59:00Z" }), NOW)).toBe("today"); // 23:59 น.
+    expect(getDueDay(make("a", { due_at: "2026-12-02T17:00:00Z" }), NOW)).toBe("tomorrow"); // 00:00 น. วันถัดไป
+    expect(getDueDay(make("a", { due_at: "2026-12-04T05:00:00Z" }), NOW)).toBeNull();
+    expect(getDueDay(make("a", { due_at: "2026-12-02T16:59:00Z", status: "done" }), NOW)).toBeNull();
+    expect(getDueDay(make("a"), NOW)).toBeNull();
   });
 });

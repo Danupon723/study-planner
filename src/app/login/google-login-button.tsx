@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { buttonClass } from "@/components/ui/styles";
 import { createClient } from "@/lib/supabase/client";
 
 export function GoogleLoginButton({ next }: { next: string }) {
@@ -33,13 +34,13 @@ export function GoogleLoginButton({ next }: { next: string }) {
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-3 rounded-lg border border-zinc-300 bg-white px-4 py-3 font-medium text-zinc-800 shadow-sm transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60"
+        className={buttonClass("secondary", "md", "w-full gap-3 py-3 font-medium")}
       >
         <GoogleIcon />
         {loading ? "กำลังพาไปหน้า Google..." : "เข้าสู่ระบบด้วย Google"}
       </button>
       {error && (
-        <p role="alert" className="text-center text-sm text-red-600">
+        <p role="alert" className="text-center text-sm text-danger-ink">
           {error}
         </p>
       )}

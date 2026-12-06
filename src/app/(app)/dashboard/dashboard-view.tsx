@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { DueBadge } from "@/components/due-badge";
 import { useNow } from "@/components/now-provider";
 import { getUpcomingAssignments } from "@/lib/assignments";
-import { safeCourseColor } from "@/lib/colors";
+import { courseStyle } from "@/lib/colors";
 import { formatStartsIn } from "@/lib/countdown";
 import { dayNameTh, formatThaiDateTime, formatThaiFullDate } from "@/lib/datetime";
 import { getNextClass, getSlotPhase, getTodaySlots } from "@/lib/timetable";
@@ -19,8 +19,8 @@ const PHASE_LABEL = {
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-3 text-base font-bold text-zinc-900">{title}</h2>
+    <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+      <h2 className="mb-3 text-base font-bold text-ink">{title}</h2>
       {children}
     </section>
   );
@@ -53,37 +53,37 @@ export function DashboardView({
   const todaySlots = getTodaySlots(slots, now);
   const upcoming = getUpcomingAssignments(assignments, 5);
 
-  const nextCourse = next ? courseById.get(next.slot.course_id) : undefined;
+  const nextCourse = next ? next.slot.course_id ? courseById.get(next.slot.course_id) : undefined : undefined;
   const nextRoom = next ? (next.slot.room ?? nextCourse?.room) : null;
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <p className="text-sm text-zinc-500">{formatThaiFullDate(now)}</p>
-        <h1 className="mt-1 text-2xl font-bold text-zinc-900">สวัสดี{userName ? ` ${userName}` : ""}</h1>
-        {email && <p className="mt-1 text-zinc-600">{email}</p>}
+      <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <p className="text-sm text-ink-3">{formatThaiFullDate(now)}</p>
+        <h1 className="mt-1 text-2xl font-bold text-ink">สวัสดี{userName ? ` ${userName}` : ""}</h1>
+        {email && <p className="mt-1 text-ink-2">{email}</p>}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="คาบถัดไป">
           {next ? (
             <div
-              className="space-y-1 rounded-xl border border-zinc-200 p-3"
-              style={{ borderLeftWidth: 6, borderLeftColor: safeCourseColor(nextCourse?.color) }}
+              className="course space-y-1 rounded-xl border border-line border-l-[color:var(--course-solid)] p-3"
+              style={{ borderLeftWidth: 6, ...courseStyle(nextCourse?.color) }}
             >
-              <p className="text-lg font-semibold text-zinc-900">{nextCourse?.name ?? "ไม่ทราบวิชา"}</p>
-              <p className="text-sm text-zinc-700">
+              <p className="text-lg font-semibold text-ink">{nextCourse?.name ?? "ไม่ทราบวิชา"}</p>
+              <p className="text-sm text-ink-2">
                 {dayLabel(next.dayOffset, next.slot.day_of_week)} {next.slot.start_time}–{next.slot.end_time}
                 {nextRoom ? ` · ห้อง ${nextRoom}` : ""}
               </p>
-              <p className="text-sm font-semibold text-indigo-700">
+              <p className="text-sm font-semibold text-primary">
                 <time dateTime={next.startsAt.toISOString()}>{formatStartsIn(next.startsAt.getTime(), nowMs)}</time>
               </p>
             </div>
           ) : (
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-ink-3">
               ยังไม่มีคาบเรียนในตาราง{" "}
-              <Link href="/timetable" className="font-medium text-indigo-700 underline">
+              <Link href="/timetable" className="font-medium text-primary underline">
                 จัดตารางเรียน
               </Link>
             </p>
@@ -92,30 +92,30 @@ export function DashboardView({
 
         <Card title="คาบเรียนวันนี้">
           {todaySlots.length === 0 ? (
-            <p className="text-sm text-zinc-500">วันนี้ไม่มีคาบเรียน</p>
+            <p className="text-sm text-ink-3">วันนี้ไม่มีคาบเรียน</p>
           ) : (
             <ul className="space-y-2">
               {todaySlots.map((slot) => {
-                const course = courseById.get(slot.course_id);
+                const course = slot.course_id ? courseById.get(slot.course_id) : undefined;
                 const phase = getSlotPhase(slot, now);
                 const room = slot.room ?? course?.room;
                 return (
                   <li
                     key={slot.id}
-                    className={`flex items-center justify-between gap-3 rounded-xl border border-zinc-200 p-2.5 text-sm ${
+                    className={`course flex items-center justify-between gap-3 rounded-xl border border-line border-l-[color:var(--course-solid)] p-2.5 text-sm ${
                       phase === "finished" ? "opacity-60" : ""
                     }`}
-                    style={{ borderLeftWidth: 5, borderLeftColor: safeCourseColor(course?.color) }}
+                    style={{ borderLeftWidth: 5, ...courseStyle(course?.color) }}
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-zinc-900">
-                        {slot.start_time}–{slot.end_time} · {course?.name ?? "ไม่ทราบวิชา"}
+                      <p className="font-semibold text-ink">
+                        {slot.start_time}–{slot.end_time} · {course?.name ?? (slot.course_id ? "ไม่ทราบวิชา" : "ไม่ระบุวิชา")}
                       </p>
-                      {room && <p className="text-xs text-zinc-500">ห้อง {room}</p>}
+                      {room && <p className="text-xs text-ink-3">ห้อง {room}</p>}
                     </div>
                     <span
                       className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
-                        phase === "ongoing" ? "bg-indigo-600 text-white" : "bg-zinc-100 text-zinc-700"
+                        phase === "ongoing" ? "bg-primary text-on-primary" : "bg-sunken-2 text-ink-2"
                       }`}
                     >
                       {PHASE_LABEL[phase]}
@@ -130,21 +130,21 @@ export function DashboardView({
 
       <Card title="งานใกล้ครบกำหนด (5 อันดับแรก)">
         {upcoming.length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-ink-3">
             ไม่มีงานที่รอส่งและมีกำหนดส่ง{" "}
-            <Link href="/assignments" className="font-medium text-indigo-700 underline">
+            <Link href="/assignments" className="font-medium text-primary underline">
               ไปที่หน้างาน
             </Link>
           </p>
         ) : (
-          <ul className="divide-y divide-zinc-100">
+          <ul className="divide-y divide-line">
             {upcoming.map((a) => {
               const course = a.course_id ? courseById.get(a.course_id) : undefined;
               return (
                 <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <div className="min-w-0">
-                    <p className="font-medium text-zinc-900">{a.title}</p>
-                    <p className="text-xs text-zinc-500">
+                    <p className="font-medium text-ink">{a.title}</p>
+                    <p className="text-xs text-ink-3">
                       {course?.name ?? "ไม่ระบุวิชา"}
                       {a.due_at ? ` · ส่ง ${formatThaiDateTime(new Date(a.due_at))} น.` : ""}
                     </p>

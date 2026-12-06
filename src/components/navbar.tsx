@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { signOut } from "@/app/actions/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { buttonClass } from "@/components/ui/styles";
 
 const NAV_LINKS = [
   { href: "/dashboard", label: "แดชบอร์ด" },
@@ -19,26 +21,23 @@ export function Navbar({ displayName }: { displayName: string }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const linkClass = (href: string) =>
-    `rounded-md px-3 py-2 text-sm font-medium ${
-      isActive(href) ? "bg-zinc-100 text-zinc-900" : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+    `btn inline-flex min-h-11 items-center rounded-control px-3 text-sm font-medium ${
+      isActive(href) ? "bg-primary-soft text-primary-soft-ink" : "text-ink-2"
     }`;
 
   const signOutButton = (
     <form action={signOut}>
-      <button
-        type="submit"
-        className="rounded-md border border-zinc-300 px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
-      >
+      <button type="submit" className={buttonClass("secondary", "sm")}>
         ออกจากระบบ
       </button>
     </form>
   );
 
   return (
-    <header className="border-b border-zinc-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-line bg-surface">
       <nav aria-label="เมนูหลัก" className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
         <div className="flex items-center gap-6">
-          <Link href="/dashboard" className="text-lg font-bold text-zinc-900">
+          <Link href="/dashboard" className="text-lg font-bold text-ink">
             Study Planner
           </Link>
           <div className="hidden gap-1 sm:flex">
@@ -56,13 +55,14 @@ export function Navbar({ displayName }: { displayName: string }) {
         </div>
 
         <div className="hidden items-center gap-3 sm:flex">
-          <span className="max-w-48 truncate text-sm text-zinc-600">{displayName}</span>
+          <ThemeToggle />
+          <span className="max-w-48 truncate text-sm text-ink-2">{displayName}</span>
           {signOutButton}
         </div>
 
         <button
           type="button"
-          className="rounded-md p-2 text-zinc-700 hover:bg-zinc-100 sm:hidden"
+          className="btn inline-flex h-11 w-11 items-center justify-center rounded-control text-ink-2 sm:hidden"
           aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -75,7 +75,7 @@ export function Navbar({ displayName }: { displayName: string }) {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-zinc-200 px-4 py-3 sm:hidden">
+        <div id="mobile-menu" className="border-t border-line px-4 py-3 sm:hidden">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <Link
@@ -89,8 +89,11 @@ export function Navbar({ displayName }: { displayName: string }) {
               </Link>
             ))}
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-3">
-            <span className="truncate text-sm text-zinc-600">{displayName}</span>
+          <div className="mt-3 border-t border-line pt-3">
+            <ThemeToggle className="w-full" />
+          </div>
+          <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
+            <span className="truncate text-sm text-ink-2">{displayName}</span>
             {signOutButton}
           </div>
         </div>

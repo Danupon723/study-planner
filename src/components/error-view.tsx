@@ -11,9 +11,9 @@ export function ErrorView({ error, retry }: { error: Error & { digest?: string }
   }, [error]);
 
   return (
-    <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-zinc-200 bg-white p-8 text-center shadow-sm">
-      <h1 className="text-xl font-bold text-zinc-900">เกิดข้อผิดพลาดบางอย่าง</h1>
-      <p className="text-sm text-zinc-600">ขออภัย ไม่สามารถแสดงหน้านี้ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</p>
+    <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-line bg-surface p-8 text-center shadow-sm">
+      <h1 className="text-xl font-bold text-ink">เกิดข้อผิดพลาดบางอย่าง</h1>
+      <p className="text-sm text-ink-2">ขออภัย ไม่สามารถแสดงหน้านี้ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</p>
       <div className="flex justify-center gap-2">
         <button type="button" className={primaryButton} onClick={() => retry()}>
           ลองใหม่
