@@ -7,6 +7,7 @@ import { deleteCourse, setCourseHidden } from "@/app/actions/courses";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Dialog } from "@/components/dialog";
 import { EmptyState, PageHeader, primaryButton, smallButton } from "@/components/form-bits";
+import { Fab } from "@/components/ui/fab";
 import { courseStyle } from "@/lib/colors";
 import type { Course } from "@/lib/types";
 import { CourseForm } from "./course-form";
@@ -62,9 +63,19 @@ export function CoursesView({
           </button>
         }
       />
+      <Fab label="เพิ่มวิชา" onClick={() => setEditing("new")} />
 
       {courses.length === 0 ? (
-        <EmptyState title="ยังไม่มีวิชา">เริ่มต้นด้วยการเพิ่มวิชาแรก แล้วจึงจัดตารางเรียนและบันทึกงานได้</EmptyState>
+        <EmptyState
+          title="ยังไม่มีวิชา"
+          action={
+            <button type="button" className={primaryButton} onClick={() => setEditing("new")}>
+              เพิ่มวิชาแรก
+            </button>
+          }
+        >
+          เพิ่มวิชาแรก แล้วจึงจัดตารางเรียนและบันทึกงานได้ หรือซิงก์วิชาจาก Google Classroom จากการ์ดซิงก์ที่แถบด้านข้าง (บนมือถืออยู่ในเมนู &quot;เพิ่มเติม&quot;)
+        </EmptyState>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (

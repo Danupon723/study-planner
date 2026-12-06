@@ -56,6 +56,14 @@ const Icon = ({ d }: { d: string }) => (
   </svg>
 );
 
+const PREF_LABEL: Record<ThemePref, string> = { system: "ตามระบบ", light: "สว่าง", dark: "มืด" };
+const NEXT_PREF: Record<ThemePref, ThemePref> = { system: "light", light: "dark", dark: "system" };
+const ICON_PATH: Record<ThemePref, string> = {
+  system: "M3 5h18v11H3zM8 20h8M12 16v4",
+  light: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  dark: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
+};
+
 const ITEMS = [
   { value: "system", label: <><Icon d="M3 5h18v11H3zM8 20h8M12 16v4" /><span>ตามระบบ</span></> },
   { value: "light", label: <><Icon d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /><span>สว่าง</span></> },
@@ -63,7 +71,7 @@ const ITEMS = [
 ] as const;
 
 /** ปุ่มเลือกธีม "ตามระบบ / สว่าง / มืด" — ใช้คีย์บอร์ดได้ (ลูกศร ซ้าย-ขวา) และจำค่าที่เลือก */
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "", variant = "segmented" }: { className?: string; variant?: "segmented" | "icon" }) {
   const pref = useSyncExternalStore(subscribe, readPref, () => "system" as ThemePref);
 
   // ตามระบบ: เมื่อค่าระบบเปลี่ยนระหว่างใช้งาน ให้ธีมเปลี่ยนตาม
@@ -87,6 +95,22 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     () => 0,
     () => 0,
   );
+
+  if (variant === "icon") {
+    const next = NEXT_PREF[pref];
+    return (
+      <button
+        type="button"
+        className={`btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink-2 ${className}`}
+        aria-label={`ธีม: ${PREF_LABEL[pref]} (กดเพื่อเปลี่ยนเป็น${PREF_LABEL[next]})`}
+        onClick={() => setPref(next)}
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={ICON_PATH[pref]} />
+        </svg>
+      </button>
+    );
+  }
 
   return (
     <Segmented

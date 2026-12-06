@@ -56,7 +56,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {/* พื้นที่ประกาศผล: อยู่เหนือขอบล่างและไม่บังเนื้อหาสำคัญบนจอ 360px */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-3 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+var(--tabbar-h))]"
       >
         {toasts.map((t) => (
           <div

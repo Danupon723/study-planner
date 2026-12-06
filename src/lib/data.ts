@@ -203,3 +203,21 @@ export async function getAssignmentById(id: string): Promise<AssignmentDetail | 
     source_updated_at: data.source_updated_at ?? null,
   };
 }
+
+/** เวลาซิงก์ Classroom ล่าสุดของผู้ใช้ (ISO) — null ถ้ายังไม่เคยซิงก์ */
+export async function getLastSyncedAt(): Promise<string | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("courses")
+    .select("last_synced_at")
+    .eq("source", "classroom")
+    .not("last_synced_at", "is", null)
+    .order("last_synced_at", { ascending: false })
+    .limit(1);
+  if (error) {
+    // แถบสถานะซิงก์ไม่ควรทำให้ทั้งหน้าพัง
+    console.error("[data] load last sync failed", error);
+    return null;
+  }
+  return data?.[0]?.last_synced_at ?? null;
+}

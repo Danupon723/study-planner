@@ -13,6 +13,7 @@ import { Dialog } from "@/components/dialog";
 import { DueBadge } from "@/components/due-badge";
 import { EmptyState, PageHeader, inputClass, primaryButton, smallButton } from "@/components/form-bits";
 import { useNow } from "@/components/now-provider";
+import { Fab } from "@/components/ui/fab";
 import {
   filterAssignments,
   getDueDay,
@@ -28,7 +29,7 @@ import { maskEmail } from "@/lib/classroom/mask";
 import type { SyncOutcome } from "@/lib/classroom/outcome";
 import { AssignmentForm } from "./assignment-form";
 import { useRouter } from "next/navigation";
-import { ClassroomSyncButton, SyncBanner } from "./classroom-sync";
+import { SyncBanner } from "./classroom-sync";
 import { SyncRunner, type RunResult } from "./sync-runner";
 
 const STATUS_FILTERS: { value: StatusFilter; label: string }[] = [
@@ -171,14 +172,12 @@ export function AssignmentsView({
       <PageHeader
         title="งานและกำหนดส่ง"
         action={
-          <div className="flex flex-wrap items-start gap-2">
-            <ClassroomSyncButton email={email} showArchivedOption />
-            <button type="button" className={primaryButton} onClick={() => setEditing("new")}>
-              + เพิ่มงาน
-            </button>
-          </div>
+          <button type="button" className={primaryButton} onClick={() => setEditing("new")}>
+            + เพิ่มงาน
+          </button>
         }
       />
+      <Fab label="เพิ่มงาน" onClick={() => setEditing("new")} />
 
       <p className="text-xs text-ink-3">
         การซิงก์จาก Classroom อ่านข้อมูลอย่างเดียว ไม่แก้ไขอะไรใน Classroom ของคุณ ไม่เก็บ refresh token
@@ -212,7 +211,7 @@ export function AssignmentsView({
                 type="button"
                 aria-pressed={status === f.value}
                 onClick={() => setStatus(f.value)}
-                className={`rounded-full border px-3 py-1 text-sm font-medium ${
+                className={`btn min-h-11 rounded-full border px-4 py-1 text-sm font-medium ${
                   status === f.value
                     ? "border-primary bg-primary text-on-primary"
                     : "border-line-strong bg-surface text-ink-2 hover:bg-sunken"
@@ -258,10 +257,19 @@ export function AssignmentsView({
       {showingHidden && hiddenAssignments.length === 0 ? (
         <EmptyState title="ไม่มีงานที่ซ่อนไว้">งานที่คุณกด &quot;ซ่อน&quot; จะมาอยู่ที่นี่</EmptyState>
       ) : !showingHidden && assignments.length === 0 ? (
-        <EmptyState title="ยังไม่มีงาน">
+        <EmptyState
+          title="ยังไม่มีงาน"
+          action={
+            hiddenAssignments.length === 0 ? (
+              <button type="button" className={primaryButton} onClick={() => setEditing("new")}>
+                เพิ่มงานแรก
+              </button>
+            ) : undefined
+          }
+        >
           {hiddenAssignments.length > 0
             ? "งานทั้งหมดถูกซ่อนไว้ ดูได้ที่แท็บ \"งานที่ซ่อน\""
-            : "กด \"เพิ่มงาน\" หรือ \"ซิงก์จาก Classroom\" เพื่อเริ่มต้น"}
+            : "เพิ่มงานเอง หรือซิงก์จาก Google Classroom จากการ์ดซิงก์ที่แถบด้านข้าง (บนมือถืออยู่ในเมนู \"เพิ่มเติม\")"}
         </EmptyState>
       ) : visible.length === 0 ? (
         <EmptyState title="ไม่พบงานตามตัวกรองที่เลือก">ลองเปลี่ยนตัวกรองสถานะหรือวิชา</EmptyState>

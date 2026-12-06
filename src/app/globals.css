@@ -204,6 +204,16 @@ html {
   background: var(--bg);
 }
 
+/* ความสูงแถบเมนูล่าง (มือถือเท่านั้น) — ใช้คำนวณตำแหน่ง FAB, padding ของ main และ toast */
+:root {
+  --tabbar-h: 0px;
+}
+@media (max-width: 47.99rem) {
+  :root:has(.app-tabbar) {
+    --tabbar-h: 4rem;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -273,7 +283,8 @@ body {
 
 /* ------------------------------------------------------------------ การเคลื่อนไหว (transform/opacity เท่านั้น) */
 .page-enter {
-  animation: page-enter 200ms var(--ease-out-soft) both;
+  /* backwards (ไม่ใช่ both): หลังเล่นจบต้องไม่เหลือ transform ค้าง ไม่งั้น position:fixed ของลูก (FAB) จะอิงกล่องนี้แทนหน้าจอ */
+  animation: page-enter 200ms var(--ease-out-soft) backwards;
 }
 @keyframes page-enter {
   from {

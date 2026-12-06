@@ -13,7 +13,7 @@ export const buttonVariants = {
 
 export const buttonSizes = {
   md: "",
-  sm: "min-h-9! px-3! py-1! text-xs! font-medium!",
+  sm: "min-h-11! px-3! py-1! text-xs! font-medium!" // สูง 44px ตามเกณฑ์ปุ่มสัมผัส,
 } as const;
 
 export type ButtonVariant = keyof typeof buttonVariants;

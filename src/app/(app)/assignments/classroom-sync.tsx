@@ -23,6 +23,7 @@ export function ClassroomSyncButton({
   onlyCourseIds,
   archived = false,
   showArchivedOption = false,
+  fullWidth = false,
 }: {
   email: string | null;
   label?: string;
@@ -31,6 +32,8 @@ export function ClassroomSyncButton({
   archived?: boolean;
   /** แสดงตัวเลือก "รวมวิชาที่เก็บถาวร" */
   showArchivedOption?: boolean;
+  /** ปุ่มเต็มความกว้างของกล่อง (ใช้ในการ์ดสถานะ) */
+  fullWidth?: boolean;
 }) {
   const [includeArchived, setIncludeArchived] = useState(archived);
   const [loading, setLoading] = useState(false);
@@ -69,12 +72,12 @@ export function ClassroomSyncButton({
   }
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className={`flex flex-col gap-1 ${fullWidth ? "items-stretch" : "items-end"}`}>
       <button type="button" className={secondaryButton} onClick={handleClick} disabled={loading}>
         {loading ? "กำลังพาไปหน้า Google..." : label}
       </button>
       {showArchivedOption && (
-        <label className="flex items-center gap-1.5 text-xs text-ink-2">
+        <label className="flex min-h-11 items-center gap-2 text-xs text-ink-2">
           <input
             type="checkbox"
             checked={includeArchived}

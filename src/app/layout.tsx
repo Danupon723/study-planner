@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover", // ให้ env(safe-area-inset-*) ใช้ได้บนเครื่องที่มีรอยเว้า/แถบ home
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f2f5f3" },

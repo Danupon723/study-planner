@@ -7,6 +7,7 @@ import { ConfirmDelete } from "@/components/confirm-delete";
 import { Dialog } from "@/components/dialog";
 import { EmptyState, PageHeader, primaryButton, smallButton } from "@/components/form-bits";
 import { useNow } from "@/components/now-provider";
+import { Fab } from "@/components/ui/fab";
 import { courseStyle } from "@/lib/colors";
 import { DAY_NAMES_TH, getBangkokDayOfWeek } from "@/lib/datetime";
 import { getSlotPhase, sortSlotsByTime } from "@/lib/timetable";
@@ -29,11 +30,15 @@ export function TimetableView({ courses, slots }: { courses: Course[]; slots: Ti
     return (
       <div className="space-y-6">
         <PageHeader title="ตารางเรียน" />
-        <EmptyState title="ยังไม่มีวิชาให้จัดตาราง">
-          <Link href="/courses" className="font-medium text-primary underline">
-            เพิ่มวิชาก่อน
-          </Link>{" "}
-          แล้วกลับมาเพิ่มคาบเรียน
+        <EmptyState
+          title="ยังไม่มีวิชาให้จัดตาราง"
+          action={
+            <Link href="/courses" className={primaryButton}>
+              ไปเพิ่มวิชา
+            </Link>
+          }
+        >
+          เพิ่มวิชาก่อน แล้วกลับมาเพิ่มคาบเรียน
         </EmptyState>
       </div>
     );
@@ -49,9 +54,19 @@ export function TimetableView({ courses, slots }: { courses: Course[]; slots: Ti
           </button>
         }
       />
+      <Fab label="เพิ่มคาบ" onClick={() => setEditing({ day: today })} />
 
       {slots.length === 0 && (
-        <EmptyState title="ยังไม่มีคาบเรียน">กด &quot;เพิ่มคาบเรียน&quot; เพื่อเริ่มจัดตารางประจำสัปดาห์</EmptyState>
+        <EmptyState
+          title="ยังไม่มีคาบเรียน"
+          action={
+            <button type="button" className={primaryButton} onClick={() => setEditing({ day: today })}>
+              เพิ่มคาบเรียนแรก
+            </button>
+          }
+        >
+          เริ่มจัดตารางประจำสัปดาห์ของคุณ
+        </EmptyState>
       )}
 
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">

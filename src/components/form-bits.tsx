@@ -54,11 +54,15 @@ export function FormMessage({ state }: { state: ActionState }) {
 
 export { EmptyState } from "@/components/ui/empty-state";
 
+/**
+ * ชื่อหน้าแสดงใน header ของ shell แล้ว จึงซ่อน h1 ไว้ให้ screen reader เท่านั้น
+ * ปุ่มการทำงานแสดงบนเดสก์ท็อป (มือถือใช้ FAB แทน)
+ */
 export function PageHeader({ title, action }: { title: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-bold text-ink">{title}</h1>
-      {action}
-    </div>
+    <>
+      <h1 className="sr-only">{title}</h1>
+      {action && <div className="hidden flex-wrap items-start justify-end gap-2 md:flex">{action}</div>}
+    </>
   );
 }

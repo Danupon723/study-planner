@@ -83,7 +83,7 @@ export function DashboardView({
           ) : (
             <p className="text-sm text-ink-3">
               ยังไม่มีคาบเรียนในตาราง{" "}
-              <Link href="/timetable" className="font-medium text-primary underline">
+              <Link href="/timetable" className="-my-2.5 inline-block py-2.5 font-medium text-primary underline">
                 จัดตารางเรียน
               </Link>
             </p>
@@ -132,7 +132,7 @@ export function DashboardView({
         {upcoming.length === 0 ? (
           <p className="text-sm text-ink-3">
             ไม่มีงานที่รอส่งและมีกำหนดส่ง{" "}
-            <Link href="/assignments" className="font-medium text-primary underline">
+            <Link href="/assignments" className="-my-2.5 inline-block py-2.5 font-medium text-primary underline">
               ไปที่หน้างาน
             </Link>
           </p>
