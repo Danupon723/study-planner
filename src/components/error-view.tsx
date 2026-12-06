@@ -18,8 +18,8 @@ export function ErrorView({ error, retry }: { error: Error & { digest?: string }
         <button type="button" className={primaryButton} onClick={() => retry()}>
           ลองใหม่
         </button>
-        <Link href="/dashboard" className={secondaryButton}>
-          กลับหน้าแดชบอร์ด
+        <Link href="/today" className={secondaryButton}>
+          กลับหน้าวันนี้
         </Link>
       </div>
     </div>

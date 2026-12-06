@@ -293,6 +293,19 @@ body {
   }
 }
 
+/* แสดงรายการเข้าทีละใบ (ดีเลย์ตาม --i สูงสุด 8 ใบ) — opacity/transform เท่านั้น และหยุดเองเมื่อผู้ใช้ลดการเคลื่อนไหว
+ * ใช้ backwards (ไม่ใช่ both) เพื่อไม่ให้เหลือ transform ค้างหลังเล่นจบ */
+.stagger-item {
+  animation: stagger-in 320ms var(--ease-out-soft) backwards;
+  animation-delay: calc(min(var(--i, 0), 8) * 45ms);
+}
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 dialog[open] {
   animation: dialog-in 180ms var(--ease-out-soft) both;
 }

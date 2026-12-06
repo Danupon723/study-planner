@@ -3,8 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 type ToastTone = "success" | "info" | "warning" | "danger";
-type ToastInput = { title: string; description?: string; tone?: ToastTone; durationMs?: number };
-type ToastItem = Required<Pick<ToastInput, "title" | "tone">> & { id: number; description?: string };
+type ToastAction = { label: string; onClick: () => void };
+type ToastInput = { title: string; description?: string; tone?: ToastTone; durationMs?: number; /** ปุ่มในกล่อง เช่น "เลิกทำ" */ action?: ToastAction };
+type ToastItem = Required<Pick<ToastInput, "title" | "tone">> & { id: number; description?: string; action?: ToastAction };
 
 const ToastContext = createContext<(toast: ToastInput) => void>(() => {});
 
@@ -35,9 +36,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const push = useCallback(
-    ({ title, description, tone = "info", durationMs = 5000 }: ToastInput) => {
+    ({ title, description, tone = "info", durationMs = 5000, action }: ToastInput) => {
       const id = nextId.current++;
-      setToasts((list) => [...list.slice(-(MAX_TOASTS - 1)), { id, title, description, tone }]);
+      setToasts((list) => [...list.slice(-(MAX_TOASTS - 1)), { id, title, description, tone, action }]);
       timers.current.set(id, setTimeout(() => dismiss(id), durationMs));
     },
     [dismiss],
@@ -71,11 +72,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <p className="font-semibold">{t.title}</p>
               {t.description && <p className="mt-0.5 break-words">{t.description}</p>}
             </div>
+            {t.action && (
+              <button
+                type="button"
+                onClick={() => {
+                  t.action?.onClick();
+                  dismiss(t.id);
+                }}
+                className="-my-1.5 min-h-11 shrink-0 rounded-control px-3 font-semibold underline"
+              >
+                {t.action.label}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="ปิดการแจ้งเตือน"
-              className="-m-1 shrink-0 rounded-md p-1 hover:opacity-70"
+              className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control hover:opacity-70"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path d="M6 6l12 12M18 6L6 18" />

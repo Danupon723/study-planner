@@ -42,7 +42,7 @@ export function AppShell({
 
       {/* เดสก์ท็อป: sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-surface p-4 md:flex">
-        <Link href="/dashboard" className="btn flex min-h-11 items-center rounded-control px-2 text-lg font-bold text-ink">
+        <Link href="/today" className="btn flex min-h-11 items-center rounded-control px-2 text-lg font-bold text-ink">
           Study Planner
         </Link>
         <nav aria-label="เมนูหลัก">

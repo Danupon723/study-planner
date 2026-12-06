@@ -1,7 +1,7 @@
 /** path ภายในที่อนุญาตให้ redirect ไปหลัง login (กัน open redirect) */
-export const ALLOWED_REDIRECT_PATHS = ["/dashboard", "/courses", "/timetable", "/assignments"] as const;
+export const ALLOWED_REDIRECT_PATHS = ["/today", "/dashboard", "/courses", "/timetable", "/assignments"] as const;
 
-export const DEFAULT_REDIRECT_PATH = "/dashboard";
+export const DEFAULT_REDIRECT_PATH = "/today";
 
 /**
  * คืน path ที่ปลอดภัยสำหรับ redirect: ต้องเป็น path ภายใน และอยู่ใน allowlist

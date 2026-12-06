@@ -2,7 +2,7 @@ export type NavItem = { href: string; label: string; icon: string };
 
 // เมนูหลักที่ใช้ร่วมกันทั้ง sidebar (เดสก์ท็อป) และแถบเมนูล่าง (มือถือ)
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/dashboard", label: "วันนี้", icon: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" },
+  { href: "/today", label: "วันนี้", icon: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" },
   { href: "/courses", label: "วิชา", icon: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6" },
   { href: "/timetable", label: "ตารางเรียน", icon: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4" },
   { href: "/assignments", label: "งาน", icon: "M9 11l2 2 4-4M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" },
