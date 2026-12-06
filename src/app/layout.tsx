@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
+import { PwaClient } from "@/components/pwa/pwa-client";
 import { ToastProvider } from "@/components/ui/toast";
+import { PWA_INIT_SCRIPT } from "@/lib/pwa";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -15,6 +17,13 @@ const plexThai = IBM_Plex_Sans_Thai({
 export const metadata: Metadata = {
   title: "Study Planner",
   description: "จัดตารางเรียนและติดตามงาน/กำหนดส่ง",
+  applicationName: "Study Planner",
+  // manifest มาจาก src/app/manifest.ts (Next ใส่ <link rel="manifest"> ให้เอง)
+  icons: {
+    icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: { capable: true, title: "Study Planner", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -32,9 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="th" className={`${plexThai.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: PWA_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          {children}
+          <PwaClient />
+        </ToastProvider>
       </body>
     </html>
   );

@@ -7,7 +7,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // ทุก path ยกเว้นไฟล์ static ของ Next.js และไฟล์รูป/ไอคอน
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)",
+    // ทุก path ยกเว้นไฟล์ static ของ Next.js, ไฟล์รูป/ไอคอน, service worker และ manifest (ไม่ต้องตรวจ session และห้ามถูกใส่ no-store)
+    "/((?!_next/static|_next/image|favicon.ico|sw\\.js$|manifest\\.webmanifest$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)",
   ],
 };

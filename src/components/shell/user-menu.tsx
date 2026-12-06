@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { signOut } from "@/app/actions/auth";
+import { InstallAppButton } from "@/components/pwa/install-button";
 import { buttonClass } from "@/components/ui/styles";
 
 /** เมนูผู้ใช้ใน header: ชื่อ + ออกจากระบบ (ปิดด้วย Esc หรือคลิกนอกกล่อง) */
@@ -52,6 +53,9 @@ export function UserMenu({ displayName, email }: { displayName: string; email: s
           <div className="min-w-0">
             <p className="truncate font-semibold text-ink">{displayName}</p>
             {email && email !== displayName && <p className="truncate text-xs text-ink-3">{email}</p>}
+          </div>
+          <div className="hidden md:block">
+            <InstallAppButton />
           </div>
           <form action={signOut}>
             <button type="submit" className={buttonClass("secondary", "md", "w-full")}>

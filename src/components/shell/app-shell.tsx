@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
 import { signOut } from "@/app/actions/auth";
 import { BottomSheet } from "@/components/dialog";
+import { InstallAppButton } from "@/components/pwa/install-button";
 import { PageSkeleton } from "@/components/skeleton";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonClass } from "@/components/ui/styles";
@@ -90,7 +91,7 @@ export function AppShell({
       {/* มือถือ: แถบเมนูล่าง 5 ปุ่ม */}
       <nav
         aria-label="เมนูล่าง"
-        className="app-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="app-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] md:hidden"
       >
         <ul className="grid h-16 grid-cols-5">
           {NAV_ITEMS.map((item) => {
@@ -124,6 +125,7 @@ export function AppShell({
             <p className="text-sm font-semibold text-ink">ธีม</p>
             <ThemeToggle className="w-full" />
           </div>
+          <InstallAppButton />
           <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
             <p className="min-w-0 truncate text-sm text-ink-2">{displayName}</p>
             <form action={signOut}>
