@@ -45,15 +45,9 @@ function setPref(pref: ThemePref) {
   } catch {
     // เก็บค่าไม่ได้ (โหมดส่วนตัว/ถูกบล็อก): ยังเปลี่ยนธีมในหน้านี้ได้ แต่จะไม่จำค่า
   }
-  const commit = () => {
-    apply(pref);
-    window.dispatchEvent(new Event(EVENT));
-  };
-  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const start = (document as Document & { startViewTransition?: (cb: () => void) => unknown }).startViewTransition;
-  // สลับแบบ cross-fade (opacity) เมื่อเบราว์เซอร์รองรับและผู้ใช้ไม่ได้ปิดอนิเมชัน
-  if (start && !reduced) start.call(document, commit);
-  else commit();
+  // เปลี่ยนธีมทันทีแบบ synchronous (ไม่พึ่ง View Transitions เพื่อให้ทำงานแน่นอนในทุกเบราว์เซอร์)
+  apply(pref);
+  window.dispatchEvent(new Event(EVENT));
 }
 
 const Icon = ({ d }: { d: string }) => (

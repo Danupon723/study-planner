@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: สคริปต์ธีมตั้ง data-theme บน <html> ก่อน React hydrate
-    <html lang="th" className={`${plexThai.variable} h-full antialiased`} data-theme="light" suppressHydrationWarning>
+    <html lang="th" className={`${plexThai.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

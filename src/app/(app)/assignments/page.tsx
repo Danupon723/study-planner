@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/skeleton";
 import { NowProvider } from "@/components/now-provider";
 import { requireUser } from "@/lib/auth";
 import { MAX_ONLY_COURSES, SYNC_ARCHIVED_PARAM, SYNC_ONLY_PARAM, SYNC_RUN_PARAM } from "@/lib/classroom/constants";
@@ -12,9 +13,7 @@ import { AssignmentsView } from "./assignments-view";
 
 export const metadata: Metadata = { title: "งาน | Study Planner" };
 
-export default async function AssignmentsPage({ searchParams }: PageProps<"/assignments">) {
-  // อ่านเวลา/session ได้เฉพาะตอนมีคำขอจริง (Cache Components)
-  await connection();
+async function AssignmentsPageContent({ searchParams }: PageProps<"/assignments">) {
   const user = await requireUser();
   const now = await getServerNow();
   const [courses, assignments, hiddenAssignments, params] = await Promise.all([
@@ -57,5 +56,14 @@ export default async function AssignmentsPage({ searchParams }: PageProps<"/assi
         syncRun={syncRun}
       />
     </NowProvider>
+  );
+}
+
+// ส่วนที่อ่านเวลา/session/ข้อมูลของผู้ใช้อยู่ใน <Suspense> ของหน้าเอง (Cache Components: หน้าเปลี่ยนได้ทันที ข้อมูลสตรีมตามมา)
+export default function AssignmentsPage(props: PageProps<"/assignments">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <AssignmentsPageContent {...props} />
+    </Suspense>
   );
 }

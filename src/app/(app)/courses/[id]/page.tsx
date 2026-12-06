@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/skeleton";
 import { notFound } from "next/navigation";
 import { NowProvider } from "@/components/now-provider";
 import { requireUser } from "@/lib/auth";
@@ -10,9 +11,7 @@ import { CourseDetailView } from "./course-detail-view";
 
 export const metadata: Metadata = { title: "รายละเอียดวิชา | Study Planner" };
 
-export default async function CourseDetailPage({ params }: PageProps<"/courses/[id]">) {
-  // อ่านเวลา/session ได้เฉพาะตอนมีคำขอจริง (Cache Components)
-  await connection();
+async function CourseDetailPageContent({ params }: PageProps<"/courses/[id]">) {
   await requireUser();
   const now = await getServerNow();
   const { id } = await params;
@@ -28,5 +27,14 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
     <NowProvider initialNow={now}>
       <CourseDetailView course={course} assignments={assignments} posts={posts} />
     </NowProvider>
+  );
+}
+
+// ส่วนที่อ่านเวลา/session/ข้อมูลของผู้ใช้อยู่ใน <Suspense> ของหน้าเอง (Cache Components: หน้าเปลี่ยนได้ทันที ข้อมูลสตรีมตามมา)
+export default function CourseDetailPage(props: PageProps<"/courses/[id]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <CourseDetailPageContent {...props} />
+    </Suspense>
   );
 }

@@ -170,7 +170,6 @@ function Panel({ theme }: { theme: "light" | "dark" }) {
               { value: "all", label: "ทั้งหมด" },
             ]}
           />
-          <ThemeToggle />
         </div>
       </Section>
 
@@ -223,7 +222,11 @@ export function Showcase() {
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8">
       <header className="space-y-1">
         <h1 className="text-3xl font-bold">Style guide</h1>
-        <p className="text-sm text-ink-2">แสดงคอมโพเนนต์ทั้งหมดในสองธีมคู่กัน (เฉพาะ development)</p>
+        <p className="text-sm text-ink-2">
+          แสดงคอมโพเนนต์ทั้งหมดในสองธีมคู่กัน (เฉพาะ development) สองกล่องด้านล่างถูกล็อกธีมไว้ จึงไม่เปลี่ยนตามปุ่มนี้
+          ปุ่มนี้เปลี่ยนธีมของทั้งแอป (พื้นหลังหน้านี้)
+        </p>
+        <ThemeToggle />
       </header>
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel theme="light" />
